@@ -17,6 +17,7 @@
 **Internals**
 - [Invariants](invariants)
 - [MVCC](mvcc)
+- [Back edges](back-edges)
 - [Engine (4-cycle runtime)](engine)
 
 **Performance and scale**

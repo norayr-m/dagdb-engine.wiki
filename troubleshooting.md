@@ -18,8 +18,8 @@ plist; rebuilds of the source don't automatically restart.
 ```
 cd dagdb
 swift build -c release
-launchctl unload ~/Library/LaunchAgents/com.hari.dagdb.plist
-launchctl load   ~/Library/LaunchAgents/com.hari.dagdb.plist
+launchctl unload ~/Library/LaunchAgents/com.dagdb.daemon.plist
+launchctl load   ~/Library/LaunchAgents/com.dagdb.daemon.plist
 echo "STATUS" | nc -U /tmp/dagdb.sock
 ```
 
@@ -203,17 +203,17 @@ verbs return `unknown_command`.
 **Fix.** Check the plist:
 
 ```
-cat ~/Library/LaunchAgents/com.hari.dagdb.plist | grep -E "Program|Grid"
+cat ~/Library/LaunchAgents/com.dagdb.daemon.plist | grep -E "Program|Grid"
 ```
 
 Path should be
-`/Users/<you>/000_AI_Work/0_Projects/004_Active_Doing_DagDB/dagdb/.build/release/dagdb-daemon`
+`<repo-root>/dagdb/.build/release/dagdb-daemon`
 and grid 1024. If not, update and reload:
 
 ```
-launchctl unload ~/Library/LaunchAgents/com.hari.dagdb.plist
+launchctl unload ~/Library/LaunchAgents/com.dagdb.daemon.plist
 # edit the plist
-launchctl load   ~/Library/LaunchAgents/com.hari.dagdb.plist
+launchctl load   ~/Library/LaunchAgents/com.dagdb.daemon.plist
 ```
 
 ---
@@ -232,8 +232,10 @@ restart.
 # One-shot save:
 echo "SAVE /path/outside/the/repo/snap.dags" | nc -U /tmp/dagdb.sock
 
-# Or enable autosave on the daemon's next start:
-DAGDB_AUTOSAVE=/path/outside/the/repo/auto.dags ./dagdb-daemon --grid 1024
+# Or enable autosave on the daemon's next start (and load it back at
+# startup — without DAGDB_STARTUP_LOAD a restart starts empty):
+DAGDB_AUTOSAVE=/path/outside/the/repo/auto.dags \
+DAGDB_STARTUP_LOAD=/path/outside/the/repo/auto.dags ./dagdb-daemon --grid 1024
 
 # Or WAL for continuous durability:
 DAGDB_WAL=/path/outside/the/repo/live.wal ./dagdb-daemon --grid 1024

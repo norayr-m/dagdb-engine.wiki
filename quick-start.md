@@ -2,6 +2,10 @@
 
 Five minutes from cold repo to running daemon + a first query.
 
+> New here? Read [**Home**](Home) first if you want the
+> conceptual tour — *what DagDB is, what problems it fits, what it
+> isn't*. This page assumes you already know you want to run it.
+
 ---
 
 ## Build
@@ -28,10 +32,13 @@ Optional — enable the write-ahead log:
 DAGDB_WAL=~/.dagdb/live.wal .build/release/dagdb-daemon --grid 1024
 ```
 
-Optional — autosnapshot on graceful shutdown:
+Optional — autosnapshot on graceful shutdown, and load it back on the
+next start (both opt-in; without the second one a restart comes up
+empty until you `LOAD`):
 
 ```
-DAGDB_AUTOSAVE=~/.dagdb/autosave.dags .build/release/dagdb-daemon --grid 1024
+DAGDB_AUTOSAVE=~/.dagdb/autosave.dags DAGDB_STARTUP_LOAD=~/.dagdb/autosave.dags \
+  .build/release/dagdb-daemon --grid 1024
 ```
 
 See [`data-and-persistence.md`](data-and-persistence) for why
@@ -109,15 +116,15 @@ curl -s -X POST http://localhost:8787/dagdb/dagdb_status \
      -H "Content-Type: application/json" -d '{}'
 ```
 
-37 endpoints under `/dagdb/`. See [`mcp.md`](mcp).
+104 endpoints under `/dagdb/`. See [`mcp.md`](mcp).
 
 ## Run the tests
 
 ```
 cd dagdb
-swift test                                        # 98 Swift tests, ~2.8 s
+swift test                                        # 1,052 Swift tests (46 fixture-gated skips), about 13 minutes on an M5 Max
 python3 plugins/biology/rank_policies.py          # self-test
-python3 -m pytest plugins/loom/test_adapter.py -q # 16 pytest tests
+python3 -m pytest plugins/loom                    # 16 adapter tests
 ```
 
 ## Where to go next

@@ -2,6 +2,7 @@
 
 **Start here**
 - [Home](Home)
+- [Contents](Contents)
 - [Quick Start](quick-start)
 - [Data and Persistence](data-and-persistence)
 
@@ -9,6 +10,7 @@
 - [DSL](dsl)
 - [MCP Tools](mcp)
 - [Plugins](plugins)
+- [LLM reference](llm-reference)
 
 **Queries**
 - [Queries](queries)
@@ -19,6 +21,8 @@
 - [MVCC](mvcc)
 - [Back edges](back-edges)
 - [Engine (4-cycle runtime)](engine)
+- [Nested LUTs](nested-luts)
+- [Microcircuit compilation](microcircuit-compilation)
 
 **Performance and scale**
 - [Benchmarks](Benchmarks)
